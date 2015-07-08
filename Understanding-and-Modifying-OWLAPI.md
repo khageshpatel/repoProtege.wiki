@@ -57,8 +57,7 @@ Complete source code after modification can be seen [here](https://github.com/kh
 
 **Explanation** Each of these lines represent new api that can be accessed from ontology object.
    * *addRelation* Add a relation to ontology where argument passed is URI of relation.
-   * *getRelation* Return relation already stored in ontology. Argument passed is URI of relation. Return null if              
-                   that relation don't exists in this ontology.
+   * *getRelation* Return relation already stored in ontology. Argument passed is URI of relation. Return null if        that relation don't exists in this ontology.
    * *removeRelation* Remove a relation from ontology. Argument passed is URI of relation.
    * *doesContainRelation* Check if this ontology contains a relation whose URI is passed.
  

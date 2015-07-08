@@ -55,9 +55,14 @@ Complete source code after modification can be seen [here](https://github.com/kh
 	void removeRelationChangeListner(OWLRelationChangeListener l);
 ```
 
+**Explanation** Each of these lines represent new api that can be accessed from ontology object.
+   * Ho
+   * HO
+
+
 * **OWLOntologyImpl.java**
 
-```
+``` Java
 	public void addRelation(String name){
 		if(name.split("#").length >= 2){
 			internals.addRelation(name.split("#")[0],name.split("#")[1]);

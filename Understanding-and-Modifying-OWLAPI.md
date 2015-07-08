@@ -12,10 +12,10 @@ In this document I will explain code structure and modification needed for suppo
 
 We introduced three new data structures:
 
-* `OWLRelation`: Stores information regarding new relation created by user. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/api/src/main/java/org/semanticweb/owlapi/model/OWLRelation.java "OWLRelation"). Source code in this file is self explanatory.
+* `OWLRelation`: Stores information regarding new relation created by user. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/api/src/main/java/org/semanticweb/owlapi/model/OWLRelation.java "OWLRelation"). We included this file at `api/src/main/java/org/semanticweb/owlapi/model/`. Source code in this file is self explanatory.
 
-* `OWLRelationInstance`: Stores information regarding relation between two concepts created by user. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLRelationInstance.java "OWLRelationInstance"). Source code in this file is self explanatory.
+* `OWLRelationInstance`: Stores information regarding relation between two concepts created by user. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLRelationInstance.java "OWLRelationInstance"). We included this file at `impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/`. Source code in this file is self explanatory.
 
-* `OWLRelationInstanceContainer`: Stores OWLRelationInstance of a OWLClass. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLRelationInstanceContainer.java "OWLRelationInstanceContainer"). Source code in this file is self explanatory.
+* `OWLRelationInstanceContainer`: Stores OWLRelationInstance of a OWLClass. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLRelationInstanceContainer.java "OWLRelationInstanceContainer"). We included this file at `impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/`. Source code in this file is self explanatory.
 
 

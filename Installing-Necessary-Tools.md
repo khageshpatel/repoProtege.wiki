@@ -1,4 +1,3 @@
-# Installing Necessary Tools
 
 Please follow instructions given below to install necessary tools.
 

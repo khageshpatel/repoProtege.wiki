@@ -4,3 +4,31 @@ Tn this section we will show you how to setup your development environment. We w
 First thing first set up all the necessary tools needed for working with source code of different repositories. All instructions on how to install necessary tools are [here](https://github.com/khageshpatel/repoProtege/wiki/Installing-Necessary-Tools "Install necessary tools").
 
 After that to get all relevant source code follow instructions given [here] (https://github.com/khageshpatel/repoProtege/wiki/Getting-Source-Code "Getting Source Code").
+
+## Building all source code
+To simply build a project go to root folder of that project for example `owlapi1` and run following command
+
+`mvn -DskipTests clean install -Dmaven.javadoc.skip=true`
+
+Different tags has different meaning:
+
+* `clean`
+
+	To clean project repository.
+
+* `install`
+
+
+	To create all binaries and jar files.
+
+* `-DskipTests`
+
+	To skip running test files. Including this option reduces build time.
+
+* `-Dmaven.javadoc.skip=true`
+
+	Skip building javadoc documentation. Also improves build time.
+
+If you change any project make sure you compile that project as well as all dependents of that project. So if you modify `owlapi1` recompile in this order `owlapi1` -> `protege-master` -> `owlviz`.
+
+![Dependency Graph](https://github.com/khageshpatel/repoProtege/blob/master/depGraph.PNG)

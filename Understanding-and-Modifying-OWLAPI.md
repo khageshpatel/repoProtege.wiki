@@ -55,8 +55,98 @@ Complete source code after modification and be seen [here](https://github.com/kh
 	void removeRelationChangeListner(OWLRelationChangeListener l);
 ```
 
-Let's go through each of the APIs and understand its working.
+* **OWLOntologyImpl.java**
 
-    - hoho
-    
-    - hhcsu
+```
+	public void addRelation(String name){
+		if(name.split("#").length >= 2){
+			internals.addRelation(name.split("#")[0],name.split("#")[1]);
+		}
+		else{
+			internals.addRelation("",name);
+		}
+	}
+	
+	public void removeRelation(String name){
+		if(name.split("#").length >= 2){
+			internals.removeRelation(name.split("#")[0],name.split("#")[1]);
+		}
+		else{
+			internals.removeRelation("",name);
+		}
+	}
+
+	public OWLRelation getRelation(String name){
+		if(name.split("#").length >= 2){
+			return internals.getRelation(name.split("#")[0],name.split("#")[1]);
+		}
+		else{
+			return internals.getRelation("",name);
+		}
+	}
+	
+	public boolean doesContainRelation(String name){
+		if(name.split("#").length >= 2){
+			return internals.doesContainRelation(name.split("#")[0],name.split("#")[1]);
+		}
+		else{
+			return internals.doesContainRelation("",name);
+		}
+	}
+	
+	public boolean isRelated(OWLClass A, String rel, OWLClass B){
+		if(rel.split("#").length >= 2){
+			return internals.isRelated(A,rel.split("#")[0],rel.split("#")[1],B);
+		}
+		else{
+			return internals.isRelated(A,"",rel,B);
+		}
+	}
+	
+	public void removeRelated(OWLClass A, String rel, OWLClass B){
+		if(rel.split("#").length >= 2){
+			internals.removeRelated(A,rel.split("#")[0],rel.split("#")[1],B);
+		}
+		else{
+			internals.removeRelated(A,"",rel,B);
+		}
+	}
+	
+	public Map<OWLRelation, List<OWLClass>> getRelationToClassMap(OWLClass A){
+		return internals.getRelationToClassMap(A);
+	}
+
+	
+	public void addRelated(OWLClass A, String rel, OWLClass B){
+		if(rel.split("#").length >= 2){
+			internals.addRelated(A,rel.split("#")[0],rel.split("#")[1],B);
+		}
+		else{
+			internals.addRelated(A,"",rel,B);
+		}
+	}
+	
+	public void printAllRelations(){
+		internals.printRelated();
+	}
+	
+	public Set<OWLClass> getAllOwlClasses(OWLClass A){
+		return internals.getAllOwlClasses(A);
+	}
+	
+	public Map<String,String> getEdgeLabelMap(OWLClass A){
+		return internals.getEdgeLabelMap(A);
+	}
+
+	public List<OWLRelation> getAllRelations(){
+		return internals.getAllRelations();
+	}
+	
+	public void addRelationChangeListner(OWLRelationChangeListener l){
+		internals.addRelationChangeListner(l);
+	}
+	
+	public void removeRelationChangeListner(OWLRelationChangeListener l){
+		internals.removeRelationChangeListner(l);
+	}
+```

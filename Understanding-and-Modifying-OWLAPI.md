@@ -60,6 +60,18 @@ Complete source code after modification can be seen [here](https://github.com/kh
    * *getRelation* Return relation already stored in ontology. Argument passed is URI of relation. Return null if        that relation don't exists in this ontology.
    * *removeRelation* Remove a relation from ontology. Argument passed is URI of relation.
    * *doesContainRelation* Check if this ontology contains a relation whose URI is passed.
+   * *isRelated* Check if class A is related to class B by relation whose URI is rel.
+   * *removeRelated* Remove relation from class A to class B whose URI is rel.
+   * *getRelationToClassMap* Return a map of relation to related classes for class A.
+   * *addRelated* Add relation from class A to class B by relation rel.
+   * *printAllRelations* Print all relation contained in this ontology. Not useful for others just for debugging purpose.
+   * *getAllOwlClasses* Get all owl classes class A is related to.
+   * *getEdgeLabelMap* Mainly for use by OWLViz. Return edges that should be included in visualization graph.
+   * *getAllRelations* Return all relations defined by user in this ontology.
+   * *addRelationChangeListner* Add a relation change listener.
+   * *removeRelationChangeListner* Remove a relation change listener.
+
+We have also introduced a interface OWLRelationChangeListener in `api/src/main/java/org/semanticweb/owlapi/model`. You can see its source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/api/src/main/java/org/semanticweb/owlapi/model/OWLRelationChangeListener.java "Change Listener"). `relationChanged` method of this interface is called when a relation is changed in current ontology. *addRelationChangeListner* and *removeRelationChangeListner* accepts object implementing this interface.
  
 
 

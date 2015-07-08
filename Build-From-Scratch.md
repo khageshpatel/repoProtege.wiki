@@ -32,3 +32,5 @@ Different tags has different meaning:
 If you change any project make sure you compile that project as well as all dependents of that project. So if you modify `owlapi1` recompile in this order `owlapi1` -> `protege-master` -> `owlviz`.
 
 ![Dependency Graph](https://github.com/khageshpatel/repoProtege/blob/master/depGraph.PNG)
+
+Another thing to note here is if you want protege to use updates owlviz plugin you should replace owlviz jar from  protege\protege-distribution\target\protege-5.0.0-beta-18-SNAPSHOT-platform-independent\Protege-5.0.0-beta-18-SNAPSHOT\plugins with owlviz jar of owlviz\target. In owlviz\target there will be two jar files use one with no sources in its name.

@@ -18,4 +18,38 @@ We introduced three new data structures:
 
 * `OWLRelationInstanceContainer`: Stores OWLRelationInstance of a OWLClass. You can take a look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLRelationInstanceContainer.java "OWLRelationInstanceContainer"). We included this file at `impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/`. Source code in this file is self explanatory.
 
+Now I will discuss modifications to files already existing in java files to introduce new APIs. 
 
+* **OWLOntology.java**
+
+Complete source code after modification and be seen [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/api/src/main/java/org/semanticweb/owlapi/model/OWLOntology.java "OWL Ontology"). This class provides for working with an ontology. We introduced following new APIs in this java file.
+
+``` Java
+	void addRelation(String name);
+
+	OWLRelation getRelation(String name);
+	
+	void removeRelation(String name);
+	
+	boolean doesContainRelation(String name);
+
+	boolean isRelated(OWLClass A, String rel, OWLClass B);
+	
+	void removeRelated(OWLClass A, String rel, OWLClass B);
+	
+	Map<OWLRelation, List<OWLClass>> getRelationToClassMap(OWLClass A);
+	
+	void addRelated(OWLClass A, String rel, OWLClass B);
+	
+	void printAllRelations();
+	
+	Set<OWLClass> getAllOwlClasses(OWLClass A);
+	
+	Map<String,String> getEdgeLabelMap(OWLClass A);
+	
+	List<OWLRelation> getAllRelations();
+	
+	void addRelationChangeListner(OWLRelationChangeListener l);
+	
+	void removeRelationChangeListner(OWLRelationChangeListener l);
+```

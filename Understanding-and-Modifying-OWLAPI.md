@@ -20,7 +20,7 @@ We introduced three new data structures:
 
 Now I will discuss modifications to files already existing in java files to introduce new APIs. 
 
-* **OWLOntology.java**
+#### OWLOntology.java
 
 Complete source code after modification can be seen [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/api/src/main/java/org/semanticweb/owlapi/model/OWLOntology.java "OWL Ontology"). This class provides for working with an ontology. We introduced following new APIs in this java file.
 
@@ -60,7 +60,7 @@ Complete source code after modification can be seen [here](https://github.com/kh
    * HO
 
 
-* **OWLOntologyImpl.java**
+#### OWLOntologyImpl.java
 
 ``` Java
 	public void addRelation(String name){

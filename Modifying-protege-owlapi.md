@@ -1,4 +1,4 @@
-Protege owlapi introduces some extensions to owlapi. It is only protege not other application using owlapi. For example owlapi does not provide write safe ontology where as protege-owlapi dows. We did not introduce any extension to protege-owlapi but as we are introducing new apis in OWLOntology so we must declare them in WriteSafeOWLOntologyImpl which is implementing OWLOntology. Our modification to WriteSafeOWLOntologyImpl  are:
+Protege owlapi introduces some extensions to owlapi. It is only protege not other application using owlapi. For example owlapi does not provide write safe ontology where as protege-owlapi dows. We did not introduce any extension to protege-owlapi but as we are introducing new apis in OWLOntology so we must declare them in WriteSafeOWLOntologyImpl which is implementing OWLOntology. It's code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-owlapi/src/main/java/org/protege/owlapi/concurrent/WriteSafeOWLOntologyImpl.java "Write Safe OWL Ontology Implementation"). Our modification to WriteSafeOWLOntologyImpl  are:
 
 ``` Java
 

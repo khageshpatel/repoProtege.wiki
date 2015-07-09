@@ -39,3 +39,5 @@ Our first step is modifying OWLAPI. Instruction for modifying OWLAPI are [here](
 This document will not be helpful if I include all the lines that I edited. That's why I discuss only important portion of my modification. Left out lines are generally not important but I you want to know exactly what I did in a file go to that file and click on history. There it will show all commits that modified that file. Leave out initial commit as that commit is when I downloaded that file. You can go through other commits to see exactly what have been done.
 
 Please follow instruction given [here](https://github.com/khageshpatel/repoProtege/wiki/Modifying-protege-owlapi "protege owlapi modifications") to understand modifications to protege-owlapi.
+
+Please follow instruction given [here](https://github.com/khageshpatel/repoProtege/blob/master/owlviz/src/main/java/uk/ac/man/cs/mig/coode/owlviz/model/AbstractOWLClassGraphModel.java "OWLViz modifications") to understand modifications to OWLViz.

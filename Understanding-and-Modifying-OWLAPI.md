@@ -641,3 +641,141 @@ RDFXMLOntologyStorer is called by protege to store an ontology to a specified fi
 
 ![Graph for writer](https://github.com/khageshpatel/repoProtege/blob/master/Docs/chart_writer.png)
 
+#### RDFXMLRendererBase.java
+
+You can look at source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/parsers/src/main/java/org/coode/owlapi/rdf/renderer/RDFRendererBase.java "RDF Renderer Base").
+
+Our modification are:
+
+``` Java
+public boolean isClassRendering = false;
+public OWLClass currClass;
+
+private void renderInOntologySignatureEntities() throws IOException {
+  ::
+  renderRelations();
+  ::
+}
+
+private void renderRelations() throws IOException{
+		try{
+			List<OWLRelation> lisRelation = ontology.getAllRelations();
+			if(lisRelation.size() > 0)
+				writeBanner("Relations");
+			for( OWLRelation rel: lisRelation)
+				render(rel);
+		}
+		catch(Exception e){
+			throw new IOException();
+		}	
+	}	
+
+public void render(OWLRelation rel) throws IOException{
+	}
+
+```
+
+Basically we are rendering all relation included in current ontology also we are storing currewnt class that is being rendered in currClass. We also set isClassRendering  to true if currently a class is being rendered.
+
+#### OWLOntologyXMLNamespaceManager
+
+Source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/parsers/src/main/java/org/coode/xml/OWLOntologyXMLNamespaceManager.java "Namespace Manager"). In this we only included `setPrefix("rel","http://www.pace.edu/rel-syntax-ns#");`line to store our created namespace as default namespace manager.
+
+
+#### RDFXMLRenderer
+This is where real rendering take place. You can checkout source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/parsers/src/main/java/org/coode/owlapi/rdf/rdfxml/RDFXMLRenderer.java "RDF XML Renderer"). 
+
+Our modification:
+
+``` Java
+
+
+	@Override
+	public void render(OWLRelation rel) throws IOException{
+		StringBuilder RelString = new StringBuilder();
+		RelString.append("	");
+		RelString.append("<rel:NewRelation rdf:about=\"");
+		RelString.append(rel.toString());
+		boolean writeEnd = false;
+		if(rel.isAsymmetric()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;AsymmetricRelation\"/>\n");
+		}
+		if(rel.isFunctional()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;FunctionalRelation\"/>\n");
+		}
+		if(rel.isInverseFunctional()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;InverseFunctionalRelation\"/>\n");
+		}
+		if(rel.isIrreflexive()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;IrreflexiveRelation\"/>\n");
+		}
+		if(rel.isReflexive()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;ReflexiveRelation\"/>\n");
+		}
+		if(rel.isSymmetric()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;SymmetricRelation\"/>\n");
+		}
+		if(rel.isTransitive()){
+			if(!writeEnd){
+				writeEnd = true;
+				RelString.append("\">\n");
+			}
+			RelString.append("		<rdf:type rdf:resource=\"&owl;TransitiveRelation\"/>\n");
+		}
+		if(writeEnd)
+			RelString.append("	</rel:NewRelation>\n");
+		else
+			RelString.append("\"/>\n");
+		relWriter.write(RelString.toString());
+	}
+	
+	public String render(OWLClass cls) {
+		Map<OWLRelation, List<OWLClass>> maRelToCls =  ont.getRelationToClassMap(cls);
+		StringBuilder RelatedString = new StringBuilder();
+		RelatedString.append("\n");
+		for(OWLRelation rel : maRelToCls.keySet()){
+			for(OWLClass c : maRelToCls.get(rel)){
+				RelatedString.append("        <rel:");
+				RelatedString.append(rel.getName());
+				RelatedString.append(" rdf:resource=\"");
+				RelatedString.append(c.getIRI().toString());
+				RelatedString.append("\"/>\n");
+			}
+		}
+		return RelatedString.toString();
+	}
+	
+    @Override
+    public void render(RDFResourceNode node) throws IOException {
+        ::
+		if(isClassRendering && pending.size() == 1)
+				writer.writeTextContent(render(currClass));
+        ::
+    }
+
+```
+Most of the code here is self explanatory. 

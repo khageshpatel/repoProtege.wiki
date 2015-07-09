@@ -59,7 +59,9 @@ Basically we declared three view components:
 
 *OWLRelationList*
 ![Relation View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/relation.PNG)
+
 *OWLRelatedList*
 ![Related View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/related.PNG)
+
 *OWLRelationCharacteristics*
 ![Relation Characteristic](https://github.com/khageshpatel/repoProtege/blob/master/Docs/RelationCharacteristic.PNG)

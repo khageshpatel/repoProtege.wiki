@@ -20,3 +20,46 @@ There are various kinds of extension points provided by Protege to allow plugins
 ```
 
 These lines are conveying that id of this plugin is "ExampleWorkspaceTab", it is implementing extension point "org.protege.editor.core.application.WorkspaceTab" that is used for creating a new tab in protege. By line `<class value="org.protege.editor.owl.ui.OWLWorkspaceViewsTab"/>` it conveys where you can find source code of this extension. Other common extension points are `org.protege.editor.core.application.ViewComponent` for view component and `org.protege.editor.core.application.EditorKitMenuAction` for creating a new menu item. If you want to understand more about creating plugin look [here](https://github.com/protegeproject/protege-plugin-examples "Protege plugin examples") for example implementations and [here](http://protegewiki.stanford.edu/wiki/PluginAnatomy "Plugin Anatomy") for wiki provided by protege for plugin development.  
+
+We created view components inside entity and class tabs. Fist take a look at modifications to xml files done by us:
+
+#### plugin.xml
+
+Updates plugin xml can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/resources/plugin.xml "plugin.xml")
+
+``` xml
+
+    <extension id="OWLRelationList" point="org.protege.editor.core.application.ViewComponent">
+        <label value="Relation"/>
+        <class value="org.protege.editor.owl.ui.view.relation.OWLRelationViewComponent"/>
+        <headerColor value="@org.protege.datatypecolor"/>
+        <category value="@org.protege.datatypecategory"/>
+        <navigates value="@org.protege.datatypecategory"/>
+    </extension>
+
+    <extension id="OWLRelatedList" point="org.protege.editor.core.application.ViewComponent">
+        <label value="Related To"/>
+        <class value="org.protege.editor.owl.ui.view.relation.OWLRelatedViewComponent"/>
+        <headerColor value="@org.protege.classcolor"/>
+        <category value="@org.protege.classcategory"/>
+        <navigates value="@org.protege.classcategory"/>
+    </extension>
+
+    <extension id="OWLRelationCharacteristics" point="org.protege.editor.core.application.ViewComponent">
+        <label value="Characteristics"/>
+        <class value="org.protege.editor.owl.ui.view.relation.OWLRelationCharacteristicsViewComponent"/>
+        <headerColor value="@org.protege.objectpropertycolor"/>
+        <category value="@org.protege.objectpropertycategory"/>
+    </extension>
+
+```
+
+
+Basically we declared three view components:
+
+*OWLRelationList*
+![Relation View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/relation.PNG)
+*OWLRelatedList*
+![Related View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/related.PNG)
+*OWLRelationCharacteristics*
+![Relation Characteristic](https://github.com/khageshpatel/repoProtege/blob/master/Docs/RelationCharacteristic.PNG)

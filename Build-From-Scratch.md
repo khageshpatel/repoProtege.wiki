@@ -33,3 +33,5 @@ If you change any project make sure you compile that project as well as all depe
 ![Dependency Graph](https://github.com/khageshpatel/repoProtege/blob/master/depGraph.PNG)
 
 Another thing to note here is if you want protege to use updates owlviz plugin you should replace owlviz jar from  protege\protege-distribution\target\protege-5.0.0-beta-18-SNAPSHOT-platform-independent\Protege-5.0.0-beta-18-SNAPSHOT\plugins with owlviz jar of owlviz\target. In owlviz\target there will be two jar files use one with no sources in its name. An example batch file for compiling all projects can be found [here] (https://github.com/khageshpatel/repoProtege/blob/master/compile.bat "Batch file").
+
+This document will not be helpful if I include all the lines that I edited. That's why I discuss only important portion of my modification. Left out lines are generally not important but I you want to know exactly what I did in a file go to that file and click on history. There it will show all commits that modified that file. Leave out initial commit as that commit is when I downloaded that file. You can go through other commits to see exactly what have been done.

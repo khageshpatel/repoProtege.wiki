@@ -636,3 +636,8 @@ This class provides two kind of method to external owl files. They are statement
 If you followed through this wiki above code should make sense.
 
 ## Modification for writing a ontology in a OWL file
+
+RDFXMLOntologyStorer is called by protege to store an ontology to a specified file. It calls RDFXMLRenderer to do all rendering. RDFXMLRenderer use XMLWriterImpl to perform actual writing to file inside a file system. It also uses OWLOntologyXMLNamespaceManager to manage namespaces of current ontology. RDFXMLRenderer implements RDFXMLRendererBase. RDFXMLRendererBase implements some of the functionality of RDFXMLRenderer. Dependency graph for writer can be represented by following diagram.
+
+![Graph for writer](https://github.com/khageshpatel/repoProtege/blob/master/Docs/chart_writer.png)
+

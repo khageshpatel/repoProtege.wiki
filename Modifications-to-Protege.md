@@ -65,3 +65,30 @@ Basically we declared three view components:
 
 *OWLRelationCharacteristics*
 ![Relation Characteristic](https://github.com/khageshpatel/repoProtege/blob/master/Docs/RelationCharacteristic.PNG)
+
+We also declared where can you find our java implementation of those view component.
+
+#### viewconfig-classestab.xml
+This configuration file explains alignment of different views inside class tab of protege. Modified source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/resources/viewconfig-classestab.xml "Config Class Tab"). Our modification are: 
+
+``` xml
+
+<Component label="Related To">
+     <Property id="pluginId" value="org.protege.editor.owl.OWLRelatedList"/>
+</Component>
+
+```
+
+Basically we are telling protege to include out OWLRelatedList view component in classes tab at a particular position.
+
+#### viewconfig-entitiestab.xml
+This configuration file explains alignment of different views inside entities tab of protege. Modified source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/resources/viewconfig-entitiestab.xml "Config Entities Tab"). Our modification are: 
+
+``` xml
+
+<Component label="Relations">
+      <Property id="pluginId" value="org.protege.editor.owl.OWLRelationList"/>
+</Component>
+```
+
+Basically we are telling protege to include out OWLRelationList view component in entities tab at a particular position.

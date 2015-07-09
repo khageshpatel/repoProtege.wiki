@@ -77,6 +77,7 @@ We have also introduced a interface OWLRelationChangeListener in `api/src/main/j
 
 #### OWLOntologyImpl.java
 
+In this file we implement all APIs declared in OWLOntology.java. You can look at its source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/OWLOntologyImpl.java "Ontology Implementation").
 ``` Java
 	public void addRelation(String name){
 		if(name.split("#").length >= 2){
@@ -169,4 +170,60 @@ We have also introduced a interface OWLRelationChangeListener in `api/src/main/j
 	public void removeRelationChangeListner(OWLRelationChangeListener l){
 		internals.removeRelationChangeListner(l);
 	}
+```
+
+All the data related to an ontology is stored using [internals.class](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/Internals.java "Internal of an ontology"). Each instance of OWLOntology class contains one and only one internal object. As you can see all implementation declared above call internals to do all the work. At most above implementations break the URI of relation to namespace and simple name.
+
+#### Internals.java
+
+This file only provide declarations of methods supported by Internals. You can look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/Internals.java "internal api of ontology"). Our additions are:
+
+``` Java
+
+	void addRelation(String ns, String name);
+
+	OWLRelation getRelation(String ns, String name);
+	
+	void removeRelation(String ns, String name);
+	
+	boolean doesContainRelation(String ns, String name);
+
+	boolean isRelated(OWLClass A, String ns, String name, OWLClass B);
+	
+	void removeRelated(OWLClass A, String ns, String name, OWLClass B);
+	
+	Map<OWLRelation, List<OWLClass>> getRelationToClassMap(OWLClass A);
+	
+	void addRelated(OWLClass A, String ns, String name, OWLClass B);
+	
+	void printRelated();
+	
+	Set<OWLClass> getAllOwlClasses(OWLClass A);
+	
+	Map<String,String> getEdgeLabelMap(OWLClass A);
+	
+	List<OWLRelation> getAllRelations();
+	
+	void addRelationChangeListner(OWLRelationChangeListener l);
+	
+	void removeRelationChangeListner(OWLRelationChangeListener l);
+
+```
+
+All these methods function in essentially the same way as methods in OWLOntology.java. They have the same name also except printRelated which is equivalent to printAllRelations.
+
+#### InternalsImpl.java
+
+This file only provide implementation of methods in Internals.java. You can look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/InternalsImpl.java "Internals Implementaion"). We first introduced some data structure for string various information:
+
+``` Java
+
+//Used for storing a hash map from name of relation to OWLRelation.
+protected Map<String, OWLRelation> relationMap;
+
+//Used for storing a hash map from URI of OWLClass to associated OWLRelationInstanceContainer.
+protected Map<String, OWLRelationInstanceContainer> relationInstanceMap;
+
+// List of relation change listeners currently loaded in ontology
+protected List<OWLRelationChangeListener> relationChangeListners;
 ```

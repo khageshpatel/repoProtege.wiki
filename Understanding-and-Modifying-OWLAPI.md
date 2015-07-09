@@ -556,3 +556,83 @@ Our modification:
     }
 
 ``` 
+Basically what we are doing is we are pushing RelationElementList when start element of a new relation is encountered. This indicates that one or more relation restrictions may follow. In this state if we encounter a restriction like transitive restriction we will push RelationRestrictionElement to process that restriction.
+
+#### OWLRDFConsumer.java
+This class provides two kind of method to external owl files. They are statementWithLiteralValue and statementWithResourceValue. First one is called when we want to define a value to something for example data property. Second one statementWithResourceValue is responsible for remaining kind of triples. Our modification is: 
+
+``` Java
+
+@Override
+    public void statementWithResourceValue(String subject, String predicate,
+            String object) throws SAXException {
+        try {
+			
+			if(subject.equals("relationConstraint")){
+				addRelationConstraint(predicate, object);
+				return;
+			}
+		
+            IRI subjectIRI = getIRI(subject);
+            IRI predicateIRI = getIRI(predicate);
+            predicateIRI = getSynonym(predicateIRI);
+            IRI objectIRI = getSynonym(getIRI(object));
+			
+			if(object.split("#").length == 2){
+				if(predicate.split("#")[0].equals("http://www.pace.edu/rel-syntax-ns")){
+					handleRelatedDeclaration(getOWLClass(subjectIRI),predicate,getOWLClass(objectIRI));
+					this.ontology.printAllRelations();
+					return;
+				}	
+				if(object.split("#")[1].equals("NewRelation")){
+					handleRelationDeclaration(subject);
+					return;
+				}
+			}
+         ::
+         ::
+    }
+
+	public void handleRelatedDeclaration(OWLClass A, String rel, OWLClass B){
+		this.ontology.addRelated(A, rel, B);
+	}
+	
+	public void handleRelationDeclaration(String relationName){
+		this.ontology.addRelation(relationName);
+	}
+
+	public void addRelationConstraint(String predicate, String object){
+		OWLRelation rel = ontology.getRelation(object);
+		System.out.println("--> Called with");
+		System.out.println(predicate);
+		if(predicate.equals("AsymmetricRelation")){
+            rel.setAsymmetric(true);
+			return;}
+        else if(predicate.equals("FunctionalRelation")){
+			rel.setFunctional(true);
+			return;}
+        else if(predicate.equals("InverseFunctionalRelation")){
+			rel.setInverseFunctional(true);
+			return;}
+        else if(predicate.equals("IrreflexiveRelation")){
+            rel.setIrreflexive(true);
+			return;}
+        else if(predicate.equals("ReflexiveRelation")){
+            rel.setReflexive(true);
+			return;}
+        else if(predicate.equals("SymmetricRelation")){
+			rel.setSymmetric(true);
+			return;}
+        else if(predicate.equals("TransitiveRelation")){
+            rel.setTransitive(true);
+			return;}
+        else{
+            System.out.println("----> INFO: No match found in addRelationConstraint");}
+
+	}
+ 
+```
+
+If you followed through this wiki above code should make sense.
+
+## Modification for writing a ontology in a OWL file

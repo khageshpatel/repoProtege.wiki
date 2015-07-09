@@ -373,7 +373,7 @@ Other modification to InternalsImpl.java are:
 
 Almost all of these implementation are self explanatory.
 
-## AbstractInternalsImpl.java
+#### AbstractInternalsImpl.java
 
 This file is only used for testing purposes. As this implements Internals.java we must provide implementation for methods declare by us in Internals.java. You can look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/AbstractInternalsImpl.java "Abstract Internals Implementaion"). This file is not important it consist of only empty methods.
 
@@ -448,3 +448,111 @@ This file is only used for testing purposes. As this implements Internals.java w
 	}
 ```
 
+## Modification required for reading a OWL File
+
+OWLAPI has many parsers for different variations to OWL syntax. If you open a file protege tries to parse that file using all parsers one by one. If it finds a parser which don't give a error it stops. Parser of our interest is RDFXMLParser. In this section I will demonstrate how to work with RDFXMLParser. Flow of reading a owl file looks like this: 
+![Parsing flow](https://github.com/khageshpatel/repoProtege/blob/master/Docs/chart_parser.png) 
+
+As RDFXMLParser is just calling RDFParser for all the work we don't need to modify it. So three file of our interest is:
+
+#### RDFConstants.java
+
+Modified source code of this file can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/parsers/src/main/java/org/semanticweb/owlapi/rdf/util/RDFConstants.java "RDF Constant").
+
+In this file we only added `/**REL*/ String REL = "http://www.pace.edu/rel-syntax-ns";`. Purpose of this line is to declare our relation namespace.
+
+#### RDFParser.java
+
+Modified source code of this file can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/parsers/src/main/java/org/semanticweb/owlapi/rdf/syntax/RDFParser.java "RDF Parser"). Main purpose of this class is to go through provided file using SAXParser and make triples out of provided syntax then pass it to OWLRDFConsumer which modifies provided ontology in accordance with passed triples. RDF Parser maintains stack of states to control flow of the program. Using these states it decides on what action to take. Since most of our syntax is very similar to current OWL we don't need to modify it relating two concepts by relation or declaring a new relation but we have to do it if we are defining relation type for example transitive relation.
+
+Our modification:
+
+``` Java
+
+   protected class NodeElement extends State {
+             ::
+             ::
+        @Override
+        public void startElement(String namespaceIRI, String localName,
+            if (!isRDFNS || !ELT_DESCRIPTION.equals(localName)) {
+             ::
+             ::
+		if(namespaceIRI.equals("http://www.pace.edu/rel-syntax-ns#")){
+			//Calling for symmetric and other cases
+			pushState( new RelationElementList(atts.getValue(0)));
+			return;
+		}
+             ::
+             ::
+        }
+        ::
+        ::
+   }
+
+   protected class RelationElementList extends State {
+
+		String relationName;
+	
+		public RelationElementList(String name) {
+            relationName = name;
+        }
+	
+        @Override
+        public void startElement(String namespaceIRI, String localName,
+                String qName, Attributes atts) throws SAXException {
+			if(qName.equals("rdf:type")){
+				pushState( new RelationRestrictionElement(relationName));
+				m_state.startElement(namespaceIRI, localName, qName, atts);
+			}
+        }
+
+        @Override
+        public void endElement(String namespaceIRI, String localName,
+                String qName) throws SAXException {
+			popState();
+        }
+
+        @Override
+        public void characters(char[] data, int start, int length)
+                throws SAXException {
+            if (!isWhitespaceOnly(data, start, length)) {
+                throw new RDFParserException(
+                        "Expecting an object element instead of character hoho content.",
+                        m_documentLocator);
+            }
+        }
+    }
+
+    protected class RelationRestrictionElement extends State {
+
+		String relationName;
+	
+	public RelationRestrictionElement(String name) {
+            relationName = name;
+        }
+	
+        @Override
+        public void startElement(String namespaceIRI, String localName,
+                String qName, Attributes atts) throws SAXException {
+			if(atts.getValue(0).split("#").length == 2)
+				m_consumer.statementWithResourceValue("relationConstraint",atts.getValue(0).split("#")[1], relationName);
+        }
+
+        @Override
+        public void endElement(String namespaceIRI, String localName,
+                String qName) throws SAXException {
+			popState();
+        }
+
+        @Override
+        public void characters(char[] data, int start, int length)
+                throws SAXException {
+            if (!isWhitespaceOnly(data, start, length)) {
+                throw new RDFParserException(
+                        "Expecting an object element instead of character hoho content.",
+                        m_documentLocator);
+            }
+        }
+    }
+
+``` 

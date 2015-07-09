@@ -227,3 +227,224 @@ protected Map<String, OWLRelationInstanceContainer> relationInstanceMap;
 // List of relation change listeners currently loaded in ontology
 protected List<OWLRelationChangeListener> relationChangeListners;
 ```
+
+Other modification to InternalsImpl.java are:
+
+``` Java
+
+	@Override
+	public void addRelation(String ns, String name){
+		//System.out.println("--> addRelated");
+		//System.out.println("--> " + name);
+		if(!doesContainRelation(ns,name)){
+			relationMap.put(name,new OWLRelation(ns, name));
+		
+			for (OWLRelationChangeListener l : relationChangeListners){
+				l.relationChanged("Add",relationMap.get(name));
+			}
+		}
+		
+	}
+	
+	@Override
+	public void removeRelation(String ns, String name){
+		if(doesContainRelation(ns,name)){
+			OWLRelation rel = relationMap.get(name);
+			relationMap.remove(name);
+			for (OWLRelationChangeListener l : relationChangeListners){
+					l.relationChanged("Remove",rel);
+			}
+		}
+	}
+
+	@Override
+	public OWLRelation getRelation(String ns, String name){
+		if(relationMap.get(name) == null){
+			return null;
+		}
+		else
+			if(relationMap.get(name).getNS().equals(ns))
+				return relationMap.get(name);
+			else
+				return null;		
+	}
+	
+	@Override
+	public boolean doesContainRelation(String ns, String name){
+		if(relationMap.get(name) == null){
+			return false;
+		}
+		else
+			if(relationMap.get(name).getNS().equals(ns))
+				return true;
+			else
+				return false;
+	}
+
+	@Override
+	public boolean isRelated(OWLClass A, String iri, String name, OWLClass B){
+		if(relationInstanceMap.get(A.toStringID()) == null)
+			return false;
+		else if(relationMap.get(name) == null){
+			return false;
+		}
+		else{
+			OWLRelationInstanceContainer cont = relationInstanceMap.get(A.toStringID());
+			return cont.doesContain(new OWLRelationInstance(relationMap.get(name),B));
+		}
+	}
+
+	@Override
+	public void removeRelated(OWLClass A, String iri, String name, OWLClass B){
+		if(!isRelated(A, iri, name, B))
+			return;
+		else{
+			System.out.println("--> HO HO HA HA");
+			if(relationInstanceMap.get(A.toStringID()) == null)
+				return;
+			relationInstanceMap.get(A.toStringID()).remove(new OWLRelationInstance(relationMap.get(name),B));
+			
+			if(relationInstanceMap.get(A.toStringID()).getNoOfRelations() == 0)
+				relationInstanceMap.remove(A.toStringID());
+		}
+	}
+
+	@Override
+	public Map<OWLRelation, List<OWLClass>> getRelationToClassMap(OWLClass A){
+		Map<OWLRelation, List<OWLClass>> result = new HashMap<OWLRelation, List<OWLClass>>();
+		if(relationInstanceMap.get(A.toStringID()) == null)
+			return result;
+		else
+			return relationInstanceMap.get(A.toStringID()).getRelationToClassMap();
+	}
+
+	
+	@Override
+	public void addRelated(OWLClass A, String ns, String name, OWLClass B){
+		if(relationInstanceMap.get(A.toStringID()) == null)
+			relationInstanceMap.put(A.toStringID(), new OWLRelationInstanceContainer());
+		relationInstanceMap.get(A.toStringID()).push(new OWLRelationInstance(relationMap.get(name),B));
+	}
+	
+	@Override
+	public void printRelated(){
+		for(Map.Entry<String, OWLRelationInstanceContainer> entry: relationInstanceMap.entrySet()){
+			System.out.println("Class object: " + entry.getKey());
+			entry.getValue().printRelationInstances();
+		}
+	}
+	
+	@Override
+	public Set<OWLClass> getAllOwlClasses(OWLClass A){
+		if(relationInstanceMap.get(A.toStringID()) != null)
+			return relationInstanceMap.get(A.toStringID()).getAllOwlClasses();
+		Set<OWLClass> related = new HashSet<OWLClass>();
+		return related;
+	}
+	
+	@Override
+	public Map<String,String> getEdgeLabelMap(OWLClass A){
+		if(relationInstanceMap.get(A.toStringID()) != null)
+			return relationInstanceMap.get(A.toStringID()).getEdgeLabelMap();
+		Map<String,String> edgeMap = new HashMap<String,String>();
+		return edgeMap;
+	}
+	
+	@Override
+	public List<OWLRelation> getAllRelations(){
+		List<OWLRelation>  list = new ArrayList<OWLRelation>();
+		for (String key: relationMap.keySet()) {
+			list.add(relationMap.get(key));
+		}
+		return list;
+	}
+	
+	@Override
+	public void addRelationChangeListner(OWLRelationChangeListener l){
+		relationChangeListners.add(l);
+	}
+	
+	@Override
+	public void removeRelationChangeListner(OWLRelationChangeListener l){
+		relationChangeListners.remove(l);
+	}
+
+```
+
+Almost all of these implementation are self explanatory.
+
+## AbstractInternalsImpl.java
+
+This file is only used for testing purposes. As this implements Internals.java we must provide implementation for methods declare by us in Internals.java. You can look at it's source code [here](https://github.com/khageshpatel/repoProtege/blob/master/owlapi1/impl/src/main/java/uk/ac/manchester/cs/owl/owlapi/AbstractInternalsImpl.java "Abstract Internals Implementaion"). This file is not important it consist of only empty methods.
+
+``` Java
+
+	@Override
+	public void addRelation(String ns, String name){
+	}
+	
+	@Override
+	public void removeRelation(String ns, String name){
+	}
+	
+	@Override
+	public OWLRelation getRelation(String ns, String name){
+		return null;
+	}
+	
+	@Override
+	public boolean doesContainRelation(String ns, String name){
+		System.out.println("--> Called abstract Impl object this should not happen");
+		return false;
+	}
+	
+	@Override
+	public boolean isRelated(OWLClass A, String iri, String name, OWLClass B){
+		return false;
+	}
+
+	@Override
+	public void removeRelated(OWLClass A, String iri, String name, OWLClass B){
+	}
+
+	@Override
+	public Map<OWLRelation, List<OWLClass>> getRelationToClassMap(OWLClass A){
+		Map<OWLRelation, List<OWLClass>> result = new HashMap<OWLRelation, List<OWLClass>>();
+		return result;
+	}
+	
+	@Override
+	public void addRelated(OWLClass A, String ns, String name, OWLClass B){
+	}
+	
+	@Override
+	public void printRelated(){
+	}
+
+	@Override
+	public Set<OWLClass> getAllOwlClasses(OWLClass A){
+		Set<OWLClass> related = new HashSet<OWLClass>();
+		return related;
+	}
+	
+	@Override
+	public Map<String,String> getEdgeLabelMap(OWLClass A){
+		Map<String,String> edgeMap = new HashMap<String,String>();
+		return edgeMap;
+	}
+	
+	@Override
+	public List<OWLRelation> getAllRelations(){
+		List<OWLRelation>  list = new ArrayList<OWLRelation>();
+		return list;
+	}
+
+	@Override
+	public void addRelationChangeListner(OWLRelationChangeListener l){
+	}
+	
+	@Override
+	public void removeRelationChangeListner(OWLRelationChangeListener l){
+	}
+```
+

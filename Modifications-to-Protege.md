@@ -489,3 +489,11 @@ private void fireRelationSelectionChanged(){
 }
 ```
 
+### Creating relation between two concepts
+Here we will introduce view created for introducing relations between two concepts.
+
+#### OWLRelatedViewComponent.java
+This is main java file used fo creating this panel: ![](https://github.com/khageshpatel/repoProtege/blob/master/Docs/related.PNG). Complete source code can be found [here] (https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelatedViewComponent.java "Related View component"). All the line in this file are either introduced earlier or can be found in swing library documentation therefore I believe reader can go through this file on his/her own.
+
+#### newRelatedCreationPanel.java
+This declares popup that will be triggered when you press new button in this view. [Here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/newRelatedCreationPanel.java "newRelatedCreationPanel") is complete source code of this file. Here we use split pane of swing library to create our popup. All APIs in this file come from swing library therefore not much explanation is required.

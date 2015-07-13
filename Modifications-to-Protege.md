@@ -105,4 +105,132 @@ We modified and created several files to support our UI. I will explain each of 
 
 #### OWLRelationViewComponent.java
 
-This file implements entry point for our UI. This is pointed in plugin.xml so protege can load this view. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelationViewComponent.java "OWL Relation View"). A view component in Protege is just some extension to view class of swing in java. 
+This file implements entry point for our UI. This is pointed in plugin.xml so protege can load this view. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelationViewComponent.java "OWL Relation View"). A view component in Protege is extension to view class of swing in java. 
+
+``` Java
+
+//Package on which this file is included
+package org.protege.editor.owl.ui.view.relation;
+
+//Some imports. I don't want to clutter this documentation with all imports so I have include only one import. For complete set of imports see original file.
+import org.protege.editor.owl.ui.list.OWLAxiomList;
+
+// Every view component in Protege must extend AbstractOWLViewComponent. As it provides necessary APIs for proper working of view component in question.
+public class OWLRelationViewComponent extends AbstractOWLViewComponent {
+
+        // Version ID
+        private static final long serialVersionUID = -4515710047558710080L;
+
+        // java logger for debugging and outputting error messages. 
+        private static final Logger log = Logger.getLogger(OWLRelationViewComponent.class);
+
+        // OWLRelationList is extension to JList of swing library created by us display a list of relations.
+        private OWLRelationList list;
+
+        // Holds current ontology.
+        private OWLOntology actOnt;
+	
+        // Declares a relation change listener which will be called when a relation is changed. This is explained in section concerning OWLAPI.
+	private OWLRelationChangeListener relListner = new OWLRelationChangeListener(){
+		public void relationChanged(String changeType, OWLRelation rel){
+			reload();
+		}
+	};
+	
+        // Listener that will be called when selection in a list will be changed. This is standard listener provided by swing library of java.
+	private ListSelectionListener relSelListener = new ListSelectionListener(){
+        
+        // Function that is called when a selection is changed
+        public void valueChanged(ListSelectionEvent e) {
+           
+            // Selection Model in protege stores which entity is selected in UI. I have made some modifications to selection model also I will explain it later. In this line I am telling selection model to store selected relation in it's memory.
+            getOWLWorkspace().getOWLSelectionModel().setSelectedRelation(list.getSelectedValue());
+        }
+    };
+	
+	
+    @Override
+    protected void initialiseOWLView() throws Exception {
+        setLayout(new BorderLayout());
+		list = new OWLRelationList(getOWLEditorKit());
+		actOnt = getOWLEditorKit().getOWLModelManager().getActiveOntology();
+		actOnt.addRelationChangeListner(relListner);
+		reload();
+		setupActions();
+		add(ComponentFactory.createScrollPane(list));
+		list.addListSelectionListener(relSelListener);
+    }
+
+	@Override
+	protected void disposeOWLView() {
+		list.removeListSelectionListener(relSelListener);
+		actOnt.removeRelationChangeListner(relListner);
+	}
+	
+	private void reload(){
+        actOnt = getOWLModelManager().getActiveOntology();
+        java.util.List<OWLRelation> relationList = actOnt.getAllRelations();
+        //Collections.sort(datatypeList, getOWLModelManager().getOWLObjectComparator());
+
+        list.setListData(relationList.toArray(new OWLRelation[relationList.size()]));
+        //final OWLDatatype sel = getOWLWorkspace().getOWLSelectionModel().getLastSelectedDatatype();
+        //if (datatypeList.contains(sel)){
+          //  list.setSelectedValue(sel, true);
+        //}
+    }
+	
+	    private void setupActions() {
+        final DisposableAction addDatatypeAction = new DisposableAction("Add relation", OWLIcons.getIcon("datarange.add.png")) {
+            /**
+             * 
+             */
+            private static final long serialVersionUID = 7152977701137488187L;
+
+            public void actionPerformed(ActionEvent event) {
+                createNewRelation();
+            }
+
+            public void dispose() {
+                // do nothing
+            }
+        };
+
+        final OWLSelectionViewAction deleteDatatypeAction = new OWLSelectionViewAction("Delete relation", OWLIcons.getIcon("datarange.remove.png")) {
+
+            /**
+             * 
+             */
+            private static final long serialVersionUID = 5359788681251086828L;
+
+
+            public void actionPerformed(ActionEvent event) {
+                deleteRelation();
+            }
+
+
+            public void updateState() {
+                // @@TODO should check if this is a built in datatype
+                setEnabled(list.getSelectedIndex() != -1);
+            }
+
+
+            public void dispose() {
+                // do nothing
+            }
+        };
+
+        addAction(addDatatypeAction, "A", "A");
+        addAction(deleteDatatypeAction, "B", "A");
+    }
+
+	public void createNewRelation(){
+		System.out.println("Create relation called");
+		newRelationCreationPanel.showDialog(getOWLEditorKit(), "Please enter a datatype name");
+	}
+	
+	public void deleteRelation(){
+		for(OWLRelation rel : list.getSelectedOWLObjects())
+			actOnt.removeRelation(rel.toString());
+	}
+}
+```

@@ -41,3 +41,5 @@ This document will not be helpful if I include all the lines that I edited. That
 Please follow instruction given [here](https://github.com/khageshpatel/repoProtege/wiki/Modifying-protege-owlapi "protege owlapi modifications") to understand modifications to protege-owlapi.
 
 Please follow instruction given [here](https://github.com/khageshpatel/repoProtege/blob/master/owlviz/src/main/java/uk/ac/man/cs/mig/coode/owlviz/model/AbstractOWLClassGraphModel.java "OWLViz modifications") to understand modifications to OWLViz.
+
+Modifications in Protege can be understood by following [this link](https://github.com/khageshpatel/repoProtege/wiki/Modifications-to-Protege "Protege").

@@ -330,3 +330,162 @@ public class OWLRelationList extends JList<OWLRelation> {
 #### newRelationCreationPanel.java
 Popup that will be displayed when new relation button is pressed. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/newRelationCreationPanel.java newRelationCreationPanel). We only use swing library to create this popup. I have not included source code for this file in our documentation because you can understand it easily after some internet browsing.
 
+#### OWLRelationCharacteristicsViewComponent.java
+This view component is used for declaring various attributes of a relation. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelationCharacteristicsViewComponent.java OWLRelationCharacteristicsViewComponent). Again only thing new in this file from previous files is use of swing library. It can be understood by going through swing documentation.
+
+#### SelectedEntityCardView.java
+This file is responsible for changing the view in right panel of entities tab. We wanted to modify it such that when a relation is changed it shows OWLRelationCharacteristicsViewComponent. Complete source can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/SelectedEntityCardView.java "Selected Entity Card View"). Our modifications are:
+
+``` Java
+// Import this as it is required.
+import org.protege.editor.owl.model.selection.OWLRelationSelectionListener;
+
+// Panel name for relations
+private static final String RELATIONS_PANEL = "Relations";
+
+//Create a listener that will be called when a selection is changed in relation panel.
+private OWLRelationSelectionListener RelSelListener = new OWLRelationSelectionListener() {
+				public void selectionChanged() throws Exception {
+                processRelationSelection();
+            }
+	};
+
+ protected void initialiseOWLView() throws Exception {
+         ::
+         // Add our relation selection listener
+	 getOWLWorkspace().getOWLSelectionModel().addListener(RelSelListener);
+         ::
+         // Add characteristic view component that we created earlier to list of panels. 
+         addPane(RELATIONS_PANEL,
+                "/selected-entity-view-relation-panel.xml",
+                "org.protege.editor.owl.ui.view.selectedentityview.relations",
+                reset);
+
+ }
+
+// Whenever a relation selection change occur select our relation panel
+private void processRelationSelection(){
+	selectPanel(RELATIONS_PANEL);
+}
+
+// When this view is deleted remove out list selection change listener
+  protected void disposeOWLView() {
+        ::
+	getOWLWorkspace().getOWLSelectionModel().removeListener(RelSelListener);
+  }
+```
+
+#### OWLCellRendererSimple.java
+As mentioned earlier we used simple cell renderer to render list of relations. So we need to modify simple cell renderer to render our relations. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/renderer/OWLCellRendererSimple.java "Cell Renderer"). Our modifications are:
+
+``` Java
+// Import these libraries as we will use it later
+import org.protege.editor.owl.ui.OWLIcons;
+import org.semanticweb.owlapi.model.OWLRelation;
+
+private void setText(Object value, JLabel renderer) {
+        ::
+        // If entity you are rendering is a OWLRelation display its name as text
+	else if(value instanceof OWLRelation){
+		OWLRelation obj = (OWLRelation) value;
+		renderer.setText(obj.getName());
+	}
+}
+
+private void setIcon(Object value, JLabel renderer) {
+        ::
+        // If entity you are rendering is OWLRelation put "datarange.png" as its icon.
+	else if(value instanceof OWLRelation){
+		renderer.setIcon(OWLIcons.getIcon("datarange.png"));
+	}
+}
+
+```
+
+### OWL Selection Model
+Selection model is responsible for managing selection of various entities in Protege UI. 
+
+#### OWLRelationSelectionListener.java
+We defined a interface of a selection listener that will be triggered when a change relation selection has occurred. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/model/selection/OWLRelationSelectionListener.java "Relation Selection Listener"). 
+
+
+#### OWLSelectionModel.java
+This file includes set of APIs provided by OWL selection model. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/model/selection/OWLSelectionModel.java "OWL Selection model"). We introduced four new methods in OWL selection model:
+
+`getLastSelectedRelation()`: returns last selected listener.
+
+`setSelectedRelation(OWLRelation rel)`: Set selected relation
+
+`addListener(OWLRelationSelectionListener listener)`: Add a selection listener
+
+`removeListener(OWLRelationSelectionListener listener)`: Remove a selection listener
+
+#### OWLSelectionModelImpl.java
+
+This file includes implementation of APIs declared in OWLSelectionModel.java. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/model/selection/OWLSelectionModelImpl.java "OWL selection model implementatio"). Our modification are:
+
+``` Java
+
+// A list maintaining listeners that need to be triggered when a selection is changed
+private List<OWLRelationSelectionListener> relListeners;
+
+//Last selected relation
+private OWLRelation lastRelation;
+
+public OWLSelectionModelImpl() {
+     ::
+     // Initialize list of selection listeners.
+     relListeners = new ArrayList<OWLRelationSelectionListener>();
+     ::
+}
+
+// Add a listener to list of listener
+public void addListener(OWLRelationSelectionListener listener) {
+        if (listener == null) {
+            throw new IllegalArgumentException("Listener must not be null!");
+        }
+        relListeners.add(listener);
+}
+
+// Remove a listener
+public void removeListener(OWLRelationSelectionListener listener) {
+     relListeners.remove(listener);
+}
+
+// Set last selected relation
+public void setSelectedRelation(OWLRelation rel){
+	if (rel == null) {
+            if (lastRelation != null) {
+                updateSelectedRelation(null);
+            }
+        }
+        else {
+            if (lastRelation == null) {
+                updateSelectedRelation(rel);
+            }
+            else if (!rel.toString().equals(lastRelation.toString())) {
+                updateSelectedRelation(rel);
+            }
+        }
+}
+
+// Set last selected relation and fire all change listeners
+private void updateSelectedRelation(OWLRelation rel){
+	lastRelation = rel;
+	fireRelationSelectionChanged();
+}
+
+// Fire all relation selection listeners added in this model
+private void fireRelationSelectionChanged(){
+		for (OWLRelationSelectionListener listener : new ArrayList<OWLRelationSelectionListener>(relListeners)) {
+            try {
+                listener.selectionChanged();
+            }
+            catch (Exception e) {
+                logger.warn("BAD LISTENER: (" + listener.getClass().getSimpleName() + ") ");
+                ProtegeApplication.getErrorLog().handleError(Thread.currentThread(), e);
+            }
+        }
+}
+```
+

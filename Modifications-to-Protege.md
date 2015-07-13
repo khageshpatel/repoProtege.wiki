@@ -261,3 +261,72 @@ public class OWLRelationViewComponent extends AbstractOWLViewComponent {
 	}
 }
 ```
+
+#### OWLRelationList.java
+OWLRelationList is extension to JList used for crating a list of relation. It is used in above view. Complete source code after modification can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelationList.java "OWLRelationList"):
+
+``` Java
+//Package on which this file is included.
+package org.protege.editor.owl.ui.view.relation;
+
+//Some imports. I don't want to clutter this documentation with all imports so I have include only one import. For complete set of imports see original file.
+import org.protege.editor.owl.OWLEditorKit;
+
+// Extends JList of swing library.
+public class OWLRelationList extends JList<OWLRelation> {
+    private static final long serialVersionUID = -817749022854204056L;
+
+
+    public OWLRelationList(OWLEditorKit owlEditorKit) {
+        // Get simple cell renderer. This function is provided by protege to create a renderer for JList. We slightly modified it to render our relations, we will explain this later.
+        setCellRenderer(new OWLCellRendererSimple(owlEditorKit));
+    }
+
+//Get tool tip message for a relation in a list.
+    public String getToolTipText(MouseEvent event) {
+        int index = locationToIndex(event.getPoint());
+        if (index >= 0){
+            Object element = getModel().getElementAt(index);
+            if (element != null && element instanceof OWLRelation){
+                return ((OWLRelation)element).getName();
+            }
+        }
+        return null;
+    }
+
+
+// Set selected values in given list
+    public void setSelectedValues(Set<OWLRelation> owlRelations, boolean shouldScroll) {
+        getSelectionModel().clearSelection();
+        if (getSelectionMode() == ListSelectionModel.MULTIPLE_INTERVAL_SELECTION){
+            int firstIndex = -1;
+            for (int i=0; i<getModel().getSize(); i++){
+                if (owlRelations.contains(getModel().getElementAt(i))){
+                    getSelectionModel().addSelectionInterval(i, i);
+                    if (firstIndex == -1){
+                        firstIndex = i;
+                    }
+                }
+            }
+            if (shouldScroll && firstIndex != -1){
+                scrollRectToVisible(new Rectangle(getCellBounds(firstIndex, firstIndex)));
+            }
+        }
+    }
+
+// Get selected objects in given list
+    @SuppressWarnings("unchecked")
+    public java.util.List<OWLRelation> getSelectedOWLObjects(){
+        List<OWLRelation> sel = new ArrayList<OWLRelation>();
+        for (Object o : getSelectedValues()){
+            sel.add((OWLRelation) o);
+        }
+        return sel;
+    }
+}
+
+```
+
+#### newRelationCreationPanel.java
+Popup that will be displayed when new relation button is pressed. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/newRelationCreationPanel.java newRelationCreationPanel). We only use swing library to create this popup. I have not included source code for this file in our documentation because you can understand it easily after some internet browsing.
+

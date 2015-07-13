@@ -148,44 +148,66 @@ public class OWLRelationViewComponent extends AbstractOWLViewComponent {
         }
     };
 	
-	
+
+// Called when initializing this view.	
     @Override
     protected void initialiseOWLView() throws Exception {
+
+        // See swing documentation for this line.
         setLayout(new BorderLayout());
-		list = new OWLRelationList(getOWLEditorKit());
-		actOnt = getOWLEditorKit().getOWLModelManager().getActiveOntology();
-		actOnt.addRelationChangeListner(relListner);
-		reload();
-		setupActions();
-		add(ComponentFactory.createScrollPane(list));
-		list.addListSelectionListener(relSelListener);
+
+	// Create a new OWLRelationList that is extension to JList of swing. It is created by us and I will explain it later.
+	list = new OWLRelationList(getOWLEditorKit());
+
+        // Get active ontology from protege editor kit.
+	actOnt = getOWLEditorKit().getOWLModelManager().getActiveOntology();
+
+        // Add relation chnage listener in current ontology. I explained this in explanation of OWLAPI.
+	actOnt.addRelationChangeListner(relListner);
+
+        // Function declared later int this file to reload our UI.
+	reload();
+
+        // Our UI has two buttons in top they are to delete a relation and add a relation setup both buttons.
+	setupActions();
+
+        // Create a scroll pane from list of relation. See documentation of swing library.
+	add(ComponentFactory.createScrollPane(list));
+
+        // Add selection listener to given list. It is API provided by JList of swing. It will be triggered when a selcetion is changed
+	list.addListSelectionListener(relSelListener);
     }
 
+       // Called when this view is being deleted.
 	@Override
 	protected void disposeOWLView() {
+
+                //Remove all selection listener
 		list.removeListSelectionListener(relSelListener);
 		actOnt.removeRelationChangeListner(relListner);
 	}
 	
+        // Reload our UI
 	private void reload(){
-        actOnt = getOWLModelManager().getActiveOntology();
-        java.util.List<OWLRelation> relationList = actOnt.getAllRelations();
-        //Collections.sort(datatypeList, getOWLModelManager().getOWLObjectComparator());
 
+        // Get active ontology
+        actOnt = getOWLModelManager().getActiveOntology();
+
+        // Get set of relations from active ontology.
+        java.util.List<OWLRelation> relationList = actOnt.getAllRelations();
+
+        // Include all these relations in our list thereby displaying all relations in active ontology.
         list.setListData(relationList.toArray(new OWLRelation[relationList.size()]));
-        //final OWLDatatype sel = getOWLWorkspace().getOWLSelectionModel().getLastSelectedDatatype();
-        //if (datatypeList.contains(sel)){
-          //  list.setSelectedValue(sel, true);
-        //}
     }
 	
 	    private void setupActions() {
+
+            // Add new relation button. Provided by swing in java.
         final DisposableAction addDatatypeAction = new DisposableAction("Add relation", OWLIcons.getIcon("datarange.add.png")) {
-            /**
-             * 
-             */
+            
             private static final long serialVersionUID = 7152977701137488187L;
 
+            // Create a new relation.
             public void actionPerformed(ActionEvent event) {
                 createNewRelation();
             }
@@ -195,6 +217,7 @@ public class OWLRelationViewComponent extends AbstractOWLViewComponent {
             }
         };
 
+        // Create a delete button.
         final OWLSelectionViewAction deleteDatatypeAction = new OWLSelectionViewAction("Delete relation", OWLIcons.getIcon("datarange.remove.png")) {
 
             /**
@@ -202,12 +225,12 @@ public class OWLRelationViewComponent extends AbstractOWLViewComponent {
              */
             private static final long serialVersionUID = 5359788681251086828L;
 
-
+            // Delete selected relation
             public void actionPerformed(ActionEvent event) {
                 deleteRelation();
             }
 
-
+            // Don't activate this button unless something is selected/highlighted
             public void updateState() {
                 // @@TODO should check if this is a built in datatype
                 setEnabled(list.getSelectedIndex() != -1);
@@ -219,17 +242,21 @@ public class OWLRelationViewComponent extends AbstractOWLViewComponent {
             }
         };
 
+        // Add both buttons in our view
         addAction(addDatatypeAction, "A", "A");
         addAction(deleteDatatypeAction, "B", "A");
     }
 
+        // Called when a new relation button is pressed.
 	public void createNewRelation(){
-		System.out.println("Create relation called");
+                // Invoke newRelationCreationPanel. I will explain this later.
 		newRelationCreationPanel.showDialog(getOWLEditorKit(), "Please enter a datatype name");
 	}
 	
+        // Delete all selected relations.
 	public void deleteRelation(){
 		for(OWLRelation rel : list.getSelectedOWLObjects())
+                        // Remove relation is explained in OWLAPI documentation.
 			actOnt.removeRelation(rel.toString());
 	}
 }

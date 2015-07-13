@@ -101,4 +101,8 @@ This component create this UI:
 
 ![Relation View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/relation.PNG)
 
+We modified and created several files to support our UI. I will explain each of the files and I will explain each line in comment please read comments for more clear understanding.
 
+#### OWLRelationViewComponent.java
+
+This file implements entry point for our UI. This is pointed in plugin.xml so protege can load this view. Complete source code can be found [here](https://github.com/khageshpatel/repoProtege/blob/master/protege-master/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation/OWLRelationViewComponent.java "OWL Relation View"). A view component in Protege is just some extension to view class of swing in java. 

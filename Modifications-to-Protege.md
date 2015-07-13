@@ -99,7 +99,6 @@ Our main modification are included in folder `protege/org.protege.editor.owl/src
 ### Relation List Component
 This component create this UI:
 
-*OWLRelationList*
 ![Relation View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/relation.PNG)
 
 

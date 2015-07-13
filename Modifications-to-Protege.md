@@ -92,3 +92,14 @@ This configuration file explains alignment of different views inside entities ta
 ```
 
 Basically we are telling protege to include out OWLRelationList view component in entities tab at a particular position.
+
+## Our views
+Our main modification are included in folder `protege/org.protege.editor.owl/src/main/java/org/protege/editor/owl/ui/view/relation` we created this folder to create new views that will be used for UI supporting our proposed syntax. As you can see this folder contains java files mentioned in `plugin.xml` earlier. I will try to explain UI modification to the best of my ability. Protege uses java swing to create its UI so some basic knowledge on creating ui using swing will improve understanding of my modification. That being said lets see each of the ui component created by us:
+
+### Relation List Component
+This component create this UI:
+
+*OWLRelationList*
+![Relation View Component](https://github.com/khageshpatel/repoProtege/blob/master/Docs/relation.PNG)
+
+
